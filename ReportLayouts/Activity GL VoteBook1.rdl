@@ -1,0 +1,224 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="EntryNo_GLBudgetEntry">
+          <DataField>EntryNo_GLBudgetEntry</DataField>
+        </Field>
+        <Field Name="BudgetName_GLBudgetEntry">
+          <DataField>BudgetName_GLBudgetEntry</DataField>
+        </Field>
+        <Field Name="GLAccountNo_GLBudgetEntry">
+          <DataField>GLAccountNo_GLBudgetEntry</DataField>
+        </Field>
+        <Field Name="GlobalDimension1Code_GLBudgetEntry">
+          <DataField>GlobalDimension1Code_GLBudgetEntry</DataField>
+        </Field>
+        <Field Name="GlobalDimension2Code_GLBudgetEntry">
+          <DataField>GlobalDimension2Code_GLBudgetEntry</DataField>
+        </Field>
+        <Field Name="BudgetDimension2Code_GLBudgetEntry">
+          <DataField>BudgetDimension2Code_GLBudgetEntry</DataField>
+        </Field>
+        <Field Name="Amount_GLBudgetEntry">
+          <DataField>Amount_GLBudgetEntry</DataField>
+        </Field>
+        <Field Name="Amount_GLBudgetEntryFormat">
+          <DataField>Amount_GLBudgetEntryFormat</DataField>
+        </Field>
+        <Field Name="Description_GLBudgetEntry">
+          <DataField>Description_GLBudgetEntry</DataField>
+        </Field>
+        <Field Name="GlName">
+          <DataField>GlName</DataField>
+        </Field>
+        <Field Name="VarainceAmt">
+          <DataField>VarainceAmt</DataField>
+        </Field>
+        <Field Name="VarainceAmtFormat">
+          <DataField>VarainceAmtFormat</DataField>
+        </Field>
+        <Field Name="SourceOfFunds">
+          <DataField>SourceOfFunds</DataField>
+        </Field>
+        <Field Name="ActivityCode">
+          <DataField>ActivityCode</DataField>
+        </Field>
+        <Field Name="ActualAmt">
+          <DataField>ActualAmt</DataField>
+        </Field>
+        <Field Name="ActualAmtFormat">
+          <DataField>ActualAmtFormat</DataField>
+        </Field>
+        <Field Name="ActualAmtTot">
+          <DataField>ActualAmtTot</DataField>
+        </Field>
+        <Field Name="ActualAmtTotFormat">
+          <DataField>ActualAmtTotFormat</DataField>
+        </Field>
+        <Field Name="BudgetAlloc">
+          <DataField>BudgetAlloc</DataField>
+        </Field>
+        <Field Name="BudgetAllocFormat">
+          <DataField>BudgetAllocFormat</DataField>
+        </Field>
+        <Field Name="BudgetAlloc1">
+          <DataField>BudgetAlloc1</DataField>
+        </Field>
+        <Field Name="BudgetAlloc1Format">
+          <DataField>BudgetAlloc1Format</DataField>
+        </Field>
+        <Field Name="TotalBudget">
+          <DataField>TotalBudget</DataField>
+        </Field>
+        <Field Name="TotalBudgetFormat">
+          <DataField>TotalBudgetFormat</DataField>
+        </Field>
+        <Field Name="TotalExpense">
+          <DataField>TotalExpense</DataField>
+        </Field>
+        <Field Name="TotalExpenseFormat">
+          <DataField>TotalExpenseFormat</DataField>
+        </Field>
+        <Field Name="TotalUnutilized">
+          <DataField>TotalUnutilized</DataField>
+        </Field>
+        <Field Name="TotalUnutilizedFormat">
+          <DataField>TotalUnutilizedFormat</DataField>
+        </Field>
+        <Field Name="Expense">
+          <DataField>Expense</DataField>
+        </Field>
+        <Field Name="ExpenseFormat">
+          <DataField>ExpenseFormat</DataField>
+        </Field>
+        <Field Name="UnUtilised">
+          <DataField>UnUtilised</DataField>
+        </Field>
+        <Field Name="UnUtilisedFormat">
+          <DataField>UnUtilisedFormat</DataField>
+        </Field>
+        <Field Name="UnUtilisedPercnts">
+          <DataField>UnUtilisedPercnts</DataField>
+        </Field>
+        <Field Name="UnUtilisedPercntsFormat">
+          <DataField>UnUtilisedPercntsFormat</DataField>
+        </Field>
+        <Field Name="DimText">
+          <DataField>DimText</DataField>
+        </Field>
+        <Field Name="DimTextActivity">
+          <DataField>DimTextActivity</DataField>
+        </Field>
+        <Field Name="Name">
+          <DataField>Name</DataField>
+        </Field>
+        <Field Name="Picture">
+          <DataField>Picture</DataField>
+        </Field>
+        <Field Name="BudgetAllocTot">
+          <DataField>BudgetAllocTot</DataField>
+        </Field>
+        <Field Name="BudgetAllocTotFormat">
+          <DataField>BudgetAllocTotFormat</DataField>
+        </Field>
+        <Field Name="ExpenseTot">
+          <DataField>ExpenseTot</DataField>
+        </Field>
+        <Field Name="ExpenseTotFormat">
+          <DataField>ExpenseTotFormat</DataField>
+        </Field>
+        <Field Name="UnUtilisedTot">
+          <DataField>UnUtilisedTot</DataField>
+        </Field>
+        <Field Name="UnUtilisedTotFormat">
+          <DataField>UnUtilisedTotFormat</DataField>
+        </Field>
+        <Field Name="Division">
+          <DataField>Division</DataField>
+        </Field>
+        <Field Name="TotalPcnt">
+          <DataField>TotalPcnt</DataField>
+        </Field>
+        <Field Name="TotalPcntFormat">
+          <DataField>TotalPcntFormat</DataField>
+        </Field>
+        <Field Name="FinalBal">
+          <DataField>FinalBal</DataField>
+        </Field>
+        <Field Name="FinalBalFormat">
+          <DataField>FinalBalFormat</DataField>
+        </Field>
+        <Field Name="DimensionSetID_GLBudgetEntry">
+          <DataField>DimensionSetID_GLBudgetEntry</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>

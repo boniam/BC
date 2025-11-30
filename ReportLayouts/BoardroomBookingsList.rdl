@@ -1,0 +1,277 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="AttendeesCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>AttendeesCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>AttendeesCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="BoardroomNameCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>BoardroomNameCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>BoardroomNameCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="BookingNoCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>BookingNoCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>BookingNoCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="BrandedPensCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>BrandedPensCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>BrandedPensCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="BuffetLunchCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>BuffetLunchCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>BuffetLunchCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="DateCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>DateCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>DateCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="DurationCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>DurationCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>DurationCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="EndingTimeCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>EndingTimeCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>EndingTimeCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="FoolscapPaperCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>FoolscapPaperCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>FoolscapPaperCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="MeetingTitleCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>MeetingTitleCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>MeetingTitleCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="NumberofAttendeesCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>NumberofAttendeesCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>NumberofAttendeesCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="SnacksCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>SnacksCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>SnacksCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="StartingTimeCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>StartingTimeCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>StartingTimeCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="StatusCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>StatusCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>StatusCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Meeting_AgendaCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Meeting_AgendaCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Meeting_AgendaCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="AnyOtherBusinessCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>AnyOtherBusinessCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>AnyOtherBusinessCaption</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="Attendees">
+          <DataField>Attendees</DataField>
+        </Field>
+        <Field Name="BoardroomName">
+          <DataField>BoardroomName</DataField>
+        </Field>
+        <Field Name="BookingNo">
+          <DataField>BookingNo</DataField>
+        </Field>
+        <Field Name="BrandedPens">
+          <DataField>BrandedPens</DataField>
+        </Field>
+        <Field Name="BuffetLunch">
+          <DataField>BuffetLunch</DataField>
+        </Field>
+        <Field Name="Date">
+          <DataField>Date</DataField>
+        </Field>
+        <Field Name="Duration">
+          <DataField>Duration</DataField>
+        </Field>
+        <Field Name="EndingTime">
+          <DataField>EndingTime</DataField>
+        </Field>
+        <Field Name="FoolscapPaper">
+          <DataField>FoolscapPaper</DataField>
+        </Field>
+        <Field Name="MeetingTitle">
+          <DataField>MeetingTitle</DataField>
+        </Field>
+        <Field Name="NumberofAttendees">
+          <DataField>NumberofAttendees</DataField>
+        </Field>
+        <Field Name="Snacks">
+          <DataField>Snacks</DataField>
+        </Field>
+        <Field Name="StartingTime">
+          <DataField>StartingTime</DataField>
+        </Field>
+        <Field Name="Status">
+          <DataField>Status</DataField>
+        </Field>
+        <Field Name="Meeting_Agenda">
+          <DataField>Meeting_Agenda</DataField>
+        </Field>
+        <Field Name="AnyOtherBusiness">
+          <DataField>AnyOtherBusiness</DataField>
+        </Field>
+        <Field Name="Member_No_">
+          <DataField>Member_No_</DataField>
+        </Field>
+        <Field Name="Member_Name">
+          <DataField>Member_Name</DataField>
+        </Field>
+        <Field Name="E_Mail">
+          <DataField>E_Mail</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>

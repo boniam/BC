@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="CompanyName">
+          <DataField>CompanyName</DataField>
+        </Field>
+        <Field Name="CompanyPicture">
+          <DataField>CompanyPicture</DataField>
+        </Field>
+        <Field Name="No_CheckoffAdviceHeader">
+          <DataField>No_CheckoffAdviceHeader</DataField>
+        </Field>
+        <Field Name="EmployerCode_CheckoffAdviceHeader">
+          <DataField>EmployerCode_CheckoffAdviceHeader</DataField>
+        </Field>
+        <Field Name="EmployerName_CheckoffAdviceHeader">
+          <DataField>EmployerName_CheckoffAdviceHeader</DataField>
+        </Field>
+        <Field Name="EndDate_CheckoffAdviceHeader">
+          <DataField>EndDate_CheckoffAdviceHeader</DataField>
+        </Field>
+        <Field Name="Period_CheckoffAdviceHeader">
+          <DataField>Period_CheckoffAdviceHeader</DataField>
+        </Field>
+        <Field Name="No_Members">
+          <DataField>No_Members</DataField>
+        </Field>
+        <Field Name="Name_Members">
+          <DataField>Name_Members</DataField>
+        </Field>
+        <Field Name="PayrollStaffNo_Members">
+          <DataField>PayrollStaffNo_Members</DataField>
+        </Field>
+        <Field Name="AccCont">
+          <DataField>AccCont</DataField>
+        </Field>
+        <Field Name="AccContFormat">
+          <DataField>AccContFormat</DataField>
+        </Field>
+        <Field Name="LoanCont">
+          <DataField>LoanCont</DataField>
+        </Field>
+        <Field Name="LoanContFormat">
+          <DataField>LoanContFormat</DataField>
+        </Field>
+        <Field Name="AccBalance">
+          <DataField>AccBalance</DataField>
+        </Field>
+        <Field Name="AccBalanceFormat">
+          <DataField>AccBalanceFormat</DataField>
+        </Field>
+        <Field Name="TCont">
+          <DataField>TCont</DataField>
+        </Field>
+        <Field Name="TContFormat">
+          <DataField>TContFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>

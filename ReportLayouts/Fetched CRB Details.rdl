@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="IdNo">
+          <DataField>IdNo</DataField>
+        </Field>
+        <Field Name="AccountNo">
+          <DataField>AccountNo</DataField>
+        </Field>
+        <Field Name="AccountStatus">
+          <DataField>AccountStatus</DataField>
+        </Field>
+        <Field Name="DelinquencyCode">
+          <DataField>DelinquencyCode</DataField>
+        </Field>
+        <Field Name="DateOpened">
+          <DataField>DateOpened</DataField>
+        </Field>
+        <Field Name="DaysinArrears">
+          <DataField>DaysinArrears</DataField>
+        </Field>
+        <Field Name="highest_days_in_arrears">
+          <DataField>highest_days_in_arrears</DataField>
+        </Field>
+        <Field Name="CurrentBalance">
+          <DataField>CurrentBalance</DataField>
+        </Field>
+        <Field Name="CurrentBalanceFormat">
+          <DataField>CurrentBalanceFormat</DataField>
+        </Field>
+        <Field Name="original_amount">
+          <DataField>original_amount</DataField>
+        </Field>
+        <Field Name="original_amountFormat">
+          <DataField>original_amountFormat</DataField>
+        </Field>
+        <Field Name="overdue_balance">
+          <DataField>overdue_balance</DataField>
+        </Field>
+        <Field Name="overdue_balanceFormat">
+          <DataField>overdue_balanceFormat</DataField>
+        </Field>
+        <Field Name="overdue_date">
+          <DataField>overdue_date</DataField>
+        </Field>
+        <Field Name="last_payment_date">
+          <DataField>last_payment_date</DataField>
+        </Field>
+        <Field Name="last_payment_amount">
+          <DataField>last_payment_amount</DataField>
+        </Field>
+        <Field Name="last_payment_amountFormat">
+          <DataField>last_payment_amountFormat</DataField>
+        </Field>
+        <Field Name="Reference_Date">
+          <DataField>Reference_Date</DataField>
+        </Field>
+        <Field Name="logo">
+          <DataField>logo</DataField>
+        </Field>
+        <Field Name="CompanyAddress">
+          <DataField>CompanyAddress</DataField>
+        </Field>
+        <Field Name="CompanyTelephone">
+          <DataField>CompanyTelephone</DataField>
+        </Field>
+        <Field Name="CommunicationOnline">
+          <DataField>CommunicationOnline</DataField>
+        </Field>
+        <Field Name="CName">
+          <DataField>CName</DataField>
+        </Field>
+        <Field Name="EntryNos">
+          <DataField>EntryNos</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>

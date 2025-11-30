@@ -1,0 +1,275 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="LoanNo_Loans">
+          <DataField>LoanNo_Loans</DataField>
+        </Field>
+        <Field Name="ApplicationDate_Loans">
+          <DataField>ApplicationDate_Loans</DataField>
+        </Field>
+        <Field Name="LoanProductType_Loans">
+          <DataField>LoanProductType_Loans</DataField>
+        </Field>
+        <Field Name="ClientName_Loans">
+          <DataField>ClientName_Loans</DataField>
+        </Field>
+        <Field Name="ClientCode_Loans">
+          <DataField>ClientCode_Loans</DataField>
+        </Field>
+        <Field Name="GroupCode_Loans">
+          <DataField>GroupCode_Loans</DataField>
+        </Field>
+        <Field Name="Savings_Loans">
+          <DataField>Savings_Loans</DataField>
+        </Field>
+        <Field Name="ExistingLoan_Loans">
+          <DataField>ExistingLoan_Loans</DataField>
+        </Field>
+        <Field Name="RequestedAmount_Loans">
+          <DataField>RequestedAmount_Loans</DataField>
+        </Field>
+        <Field Name="RequestedAmount_LoansFormat">
+          <DataField>RequestedAmount_LoansFormat</DataField>
+        </Field>
+        <Field Name="ApprovedAmount_Loans">
+          <DataField>ApprovedAmount_Loans</DataField>
+        </Field>
+        <Field Name="ApprovedAmount_LoansFormat">
+          <DataField>ApprovedAmount_LoansFormat</DataField>
+        </Field>
+        <Field Name="Interest_Loans">
+          <DataField>Interest_Loans</DataField>
+        </Field>
+        <Field Name="Interest_LoansFormat">
+          <DataField>Interest_LoansFormat</DataField>
+        </Field>
+        <Field Name="Repayment_Loans">
+          <DataField>Repayment_Loans</DataField>
+        </Field>
+        <Field Name="Repayment_LoansFormat">
+          <DataField>Repayment_LoansFormat</DataField>
+        </Field>
+        <Field Name="Installments_Loans">
+          <DataField>Installments_Loans</DataField>
+        </Field>
+        <Field Name="ExpectedDateofCompletion_Loans">
+          <DataField>ExpectedDateofCompletion_Loans</DataField>
+        </Field>
+        <Field Name="IssuedDate_Loans">
+          <DataField>IssuedDate_Loans</DataField>
+        </Field>
+        <Field Name="OutstandingBalance_Loans">
+          <DataField>OutstandingBalance_Loans</DataField>
+        </Field>
+        <Field Name="OutstandingBalance_LoansFormat">
+          <DataField>OutstandingBalance_LoansFormat</DataField>
+        </Field>
+        <Field Name="OustandingInterest_Loans">
+          <DataField>OustandingInterest_Loans</DataField>
+        </Field>
+        <Field Name="OustandingInterest_LoansFormat">
+          <DataField>OustandingInterest_LoansFormat</DataField>
+        </Field>
+        <Field Name="Totals">
+          <DataField>Totals</DataField>
+        </Field>
+        <Field Name="TotalsFormat">
+          <DataField>TotalsFormat</DataField>
+        </Field>
+        <Field Name="DaysArrears">
+          <DataField>DaysArrears</DataField>
+        </Field>
+        <Field Name="DaysArrearsFormat">
+          <DataField>DaysArrearsFormat</DataField>
+        </Field>
+        <Field Name="s">
+          <DataField>s</DataField>
+        </Field>
+        <Field Name="sFormat">
+          <DataField>sFormat</DataField>
+        </Field>
+        <Field Name="LoanPrincipleRepayment_Loans">
+          <DataField>LoanPrincipleRepayment_Loans</DataField>
+        </Field>
+        <Field Name="LoanPrincipleRepayment_LoansFormat">
+          <DataField>LoanPrincipleRepayment_LoansFormat</DataField>
+        </Field>
+        <Field Name="LoanInterestRepayment_Loans">
+          <DataField>LoanInterestRepayment_Loans</DataField>
+        </Field>
+        <Field Name="LoanInterestRepayment_LoansFormat">
+          <DataField>LoanInterestRepayment_LoansFormat</DataField>
+        </Field>
+        <Field Name="TotalRepayment_Loans">
+          <DataField>TotalRepayment_Loans</DataField>
+        </Field>
+        <Field Name="TotalRepayment_LoansFormat">
+          <DataField>TotalRepayment_LoansFormat</DataField>
+        </Field>
+        <Field Name="Variance">
+          <DataField>Variance</DataField>
+        </Field>
+        <Field Name="VarianceFormat">
+          <DataField>VarianceFormat</DataField>
+        </Field>
+        <Field Name="TotalPaid">
+          <DataField>TotalPaid</DataField>
+        </Field>
+        <Field Name="TotalPaidFormat">
+          <DataField>TotalPaidFormat</DataField>
+        </Field>
+        <Field Name="LastPayDate_Loans">
+          <DataField>LastPayDate_Loans</DataField>
+        </Field>
+        <Field Name="DefInst">
+          <DataField>DefInst</DataField>
+        </Field>
+        <Field Name="DefInstFormat">
+          <DataField>DefInstFormat</DataField>
+        </Field>
+        <Field Name="LoansCategory_Loans">
+          <DataField>LoansCategory_Loans</DataField>
+        </Field>
+        <Field Name="TotalExpRepayment">
+          <DataField>TotalExpRepayment</DataField>
+        </Field>
+        <Field Name="TotExpBalance">
+          <DataField>TotExpBalance</DataField>
+        </Field>
+        <Field Name="TotExpBalanceFormat">
+          <DataField>TotExpBalanceFormat</DataField>
+        </Field>
+        <Field Name="PercetangeArrears">
+          <DataField>PercetangeArrears</DataField>
+        </Field>
+        <Field Name="PercetangeArrearsFormat">
+          <DataField>PercetangeArrearsFormat</DataField>
+        </Field>
+        <Field Name="BAL">
+          <DataField>BAL</DataField>
+        </Field>
+        <Field Name="BALFormat">
+          <DataField>BALFormat</DataField>
+        </Field>
+        <Field Name="arr">
+          <DataField>arr</DataField>
+        </Field>
+        <Field Name="arrFormat">
+          <DataField>arrFormat</DataField>
+        </Field>
+        <Field Name="TotalBal">
+          <DataField>TotalBal</DataField>
+        </Field>
+        <Field Name="TotalBalFormat">
+          <DataField>TotalBalFormat</DataField>
+        </Field>
+        <Field Name="TotalArreas">
+          <DataField>TotalArreas</DataField>
+        </Field>
+        <Field Name="TotalArreasFormat">
+          <DataField>TotalArreasFormat</DataField>
+        </Field>
+        <Field Name="AmountInArrears">
+          <DataField>AmountInArrears</DataField>
+        </Field>
+        <Field Name="AmountInArrearsFormat">
+          <DataField>AmountInArrearsFormat</DataField>
+        </Field>
+        <Field Name="LoanAge">
+          <DataField>LoanAge</DataField>
+        </Field>
+        <Field Name="MonthArreas">
+          <DataField>MonthArreas</DataField>
+        </Field>
+        <Field Name="BranchCode_Loans">
+          <DataField>BranchCode_Loans</DataField>
+        </Field>
+        <Field Name="ApprovedBy_Loans">
+          <DataField>ApprovedBy_Loans</DataField>
+        </Field>
+        <Field Name="CapturedBy_Loans">
+          <DataField>CapturedBy_Loans</DataField>
+        </Field>
+        <Field Name="AppraisedBy_Loans">
+          <DataField>AppraisedBy_Loans</DataField>
+        </Field>
+        <Field Name="Deposits">
+          <DataField>Deposits</DataField>
+        </Field>
+        <Field Name="DepositsFormat">
+          <DataField>DepositsFormat</DataField>
+        </Field>
+        <Field Name="EmployerCode_Members">
+          <DataField>EmployerCode_Members</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>

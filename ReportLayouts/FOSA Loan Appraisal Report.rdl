@@ -1,0 +1,334 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="AppraisedBy">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>AppraisedBy</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>AppraisedBy</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="CheckedBy">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>CheckedBy</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>CheckedBy</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Comments">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Comments</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Comments</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Signature">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Signature</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Signature</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="CompInfo_Name">
+          <DataField>CompInfo_Name</DataField>
+        </Field>
+        <Field Name="CompInfo_Address">
+          <DataField>CompInfo_Address</DataField>
+        </Field>
+        <Field Name="CompInfo_Picture">
+          <DataField>CompInfo_Picture</DataField>
+        </Field>
+        <Field Name="CompInfo_PhoneNo">
+          <DataField>CompInfo_PhoneNo</DataField>
+        </Field>
+        <Field Name="CompInfo_E_Mail">
+          <DataField>CompInfo_E_Mail</DataField>
+        </Field>
+        <Field Name="Member_Name">
+          <DataField>Member_Name</DataField>
+        </Field>
+        <Field Name="Member_No_">
+          <DataField>Member_No_</DataField>
+        </Field>
+        <Field Name="Disbursement_Account_No">
+          <DataField>Disbursement_Account_No</DataField>
+        </Field>
+        <Field Name="Loan_No_">
+          <DataField>Loan_No_</DataField>
+        </Field>
+        <Field Name="Application_Date">
+          <DataField>Application_Date</DataField>
+        </Field>
+        <Field Name="Loan_Product_Type">
+          <DataField>Loan_Product_Type</DataField>
+        </Field>
+        <Field Name="Repayment">
+          <DataField>Repayment</DataField>
+        </Field>
+        <Field Name="RepaymentFormat">
+          <DataField>RepaymentFormat</DataField>
+        </Field>
+        <Field Name="Requested_Amount">
+          <DataField>Requested_Amount</DataField>
+        </Field>
+        <Field Name="Requested_AmountFormat">
+          <DataField>Requested_AmountFormat</DataField>
+        </Field>
+        <Field Name="ExistingFosaLoans">
+          <DataField>ExistingFosaLoans</DataField>
+        </Field>
+        <Field Name="ExistingFosaLoansFormat">
+          <DataField>ExistingFosaLoansFormat</DataField>
+        </Field>
+        <Field Name="Installments">
+          <DataField>Installments</DataField>
+        </Field>
+        <Field Name="NetSalary">
+          <DataField>NetSalary</DataField>
+        </Field>
+        <Field Name="NetSalaryFormat">
+          <DataField>NetSalaryFormat</DataField>
+        </Field>
+        <Field Name="Percent30">
+          <DataField>Percent30</DataField>
+        </Field>
+        <Field Name="Percent30Format">
+          <DataField>Percent30Format</DataField>
+        </Field>
+        <Field Name="Percent70">
+          <DataField>Percent70</DataField>
+        </Field>
+        <Field Name="Percent70Format">
+          <DataField>Percent70Format</DataField>
+        </Field>
+        <Field Name="Qualification_Deposits">
+          <DataField>Qualification_Deposits</DataField>
+        </Field>
+        <Field Name="Qualification_DepositsFormat">
+          <DataField>Qualification_DepositsFormat</DataField>
+        </Field>
+        <Field Name="Qualification_Salary">
+          <DataField>Qualification_Salary</DataField>
+        </Field>
+        <Field Name="Qualification_SalaryFormat">
+          <DataField>Qualification_SalaryFormat</DataField>
+        </Field>
+        <Field Name="Qualification_Security">
+          <DataField>Qualification_Security</DataField>
+        </Field>
+        <Field Name="Qualification_SecurityFormat">
+          <DataField>Qualification_SecurityFormat</DataField>
+        </Field>
+        <Field Name="Recommended_Amount">
+          <DataField>Recommended_Amount</DataField>
+        </Field>
+        <Field Name="Recommended_AmountFormat">
+          <DataField>Recommended_AmountFormat</DataField>
+        </Field>
+        <Field Name="MemberDeposits">
+          <DataField>MemberDeposits</DataField>
+        </Field>
+        <Field Name="MemberDepositsFormat">
+          <DataField>MemberDepositsFormat</DataField>
+        </Field>
+        <Field Name="CreditLimit">
+          <DataField>CreditLimit</DataField>
+        </Field>
+        <Field Name="CreditLimitFormat">
+          <DataField>CreditLimitFormat</DataField>
+        </Field>
+        <Field Name="Top_Up_Amount">
+          <DataField>Top_Up_Amount</DataField>
+        </Field>
+        <Field Name="Top_Up_AmountFormat">
+          <DataField>Top_Up_AmountFormat</DataField>
+        </Field>
+        <Field Name="MaxEntitleMent">
+          <DataField>MaxEntitleMent</DataField>
+        </Field>
+        <Field Name="MaxEntitleMentFormat">
+          <DataField>MaxEntitleMentFormat</DataField>
+        </Field>
+        <Field Name="Approved_Amount">
+          <DataField>Approved_Amount</DataField>
+        </Field>
+        <Field Name="Approved_AmountFormat">
+          <DataField>Approved_AmountFormat</DataField>
+        </Field>
+        <Field Name="UpFrontInterest">
+          <DataField>UpFrontInterest</DataField>
+        </Field>
+        <Field Name="UpFrontInterestFormat">
+          <DataField>UpFrontInterestFormat</DataField>
+        </Field>
+        <Field Name="NetCommission">
+          <DataField>NetCommission</DataField>
+        </Field>
+        <Field Name="NetCommissionFormat">
+          <DataField>NetCommissionFormat</DataField>
+        </Field>
+        <Field Name="NetDisbursed">
+          <DataField>NetDisbursed</DataField>
+        </Field>
+        <Field Name="NetDisbursedFormat">
+          <DataField>NetDisbursedFormat</DataField>
+        </Field>
+        <Field Name="AppraiseSalary">
+          <DataField>AppraiseSalary</DataField>
+        </Field>
+        <Field Name="AppraiseGuarantors">
+          <DataField>AppraiseGuarantors</DataField>
+        </Field>
+        <Field Name="ThirtyNetSalary">
+          <DataField>ThirtyNetSalary</DataField>
+        </Field>
+        <Field Name="SeventyNetSalary">
+          <DataField>SeventyNetSalary</DataField>
+        </Field>
+        <Field Name="LoanNo_LoanGuarantors">
+          <DataField>LoanNo_LoanGuarantors</DataField>
+        </Field>
+        <Field Name="Member_No">
+          <DataField>Member_No</DataField>
+        </Field>
+        <Field Name="Name">
+          <DataField>Name</DataField>
+        </Field>
+        <Field Name="Amount_Guaranteed">
+          <DataField>Amount_Guaranteed</DataField>
+        </Field>
+        <Field Name="Amount_GuaranteedFormat">
+          <DataField>Amount_GuaranteedFormat</DataField>
+        </Field>
+        <Field Name="Outstanding_Balance">
+          <DataField>Outstanding_Balance</DataField>
+        </Field>
+        <Field Name="Outstanding_BalanceFormat">
+          <DataField>Outstanding_BalanceFormat</DataField>
+        </Field>
+        <Field Name="EmpCode">
+          <DataField>EmpCode</DataField>
+        </Field>
+        <Field Name="Guarantor_Type">
+          <DataField>Guarantor_Type</DataField>
+        </Field>
+        <Field Name="GuarantorBalance">
+          <DataField>GuarantorBalance</DataField>
+        </Field>
+        <Field Name="GuarantorBalanceFormat">
+          <DataField>GuarantorBalanceFormat</DataField>
+        </Field>
+        <Field Name="LoanTopUp_LoansTopup">
+          <DataField>LoanTopUp_LoansTopup</DataField>
+        </Field>
+        <Field Name="LoanType_LoansTopup">
+          <DataField>LoanType_LoansTopup</DataField>
+        </Field>
+        <Field Name="PrincipleTopUp_LoansTopup">
+          <DataField>PrincipleTopUp_LoansTopup</DataField>
+        </Field>
+        <Field Name="PrincipleTopUp_LoansTopupFormat">
+          <DataField>PrincipleTopUp_LoansTopupFormat</DataField>
+        </Field>
+        <Field Name="InterestTopUp_LoansTopup">
+          <DataField>InterestTopUp_LoansTopup</DataField>
+        </Field>
+        <Field Name="InterestTopUp_LoansTopupFormat">
+          <DataField>InterestTopUp_LoansTopupFormat</DataField>
+        </Field>
+        <Field Name="LoanNo_LoansTopup">
+          <DataField>LoanNo_LoansTopup</DataField>
+        </Field>
+        <Field Name="Commision_LoansTopup">
+          <DataField>Commision_LoansTopup</DataField>
+        </Field>
+        <Field Name="Commision_LoansTopupFormat">
+          <DataField>Commision_LoansTopupFormat</DataField>
+        </Field>
+        <Field Name="TotalTopUp_LoansTopup">
+          <DataField>TotalTopUp_LoansTopup</DataField>
+        </Field>
+        <Field Name="TotalTopUp_LoansTopupFormat">
+          <DataField>TotalTopUp_LoansTopupFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>

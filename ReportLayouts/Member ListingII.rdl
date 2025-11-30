@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="IDNo">
+          <DataField>IDNo</DataField>
+        </Field>
+        <Field Name="Old_Member_No_">
+          <DataField>Old_Member_No_</DataField>
+        </Field>
+        <Field Name="No">
+          <DataField>No</DataField>
+        </Field>
+        <Field Name="Name">
+          <DataField>Name</DataField>
+        </Field>
+        <Field Name="EmployerCode">
+          <DataField>EmployerCode</DataField>
+        </Field>
+        <Field Name="RegistrationDate">
+          <DataField>RegistrationDate</DataField>
+        </Field>
+        <Field Name="Gender">
+          <DataField>Gender</DataField>
+        </Field>
+        <Field Name="Status">
+          <DataField>Status</DataField>
+        </Field>
+        <Field Name="MobilePhoneNo">
+          <DataField>MobilePhoneNo</DataField>
+        </Field>
+        <Field Name="EMail">
+          <DataField>EMail</DataField>
+        </Field>
+        <Field Name="RecruitedBy">
+          <DataField>RecruitedBy</DataField>
+        </Field>
+        <Field Name="RecruitedByName">
+          <DataField>RecruitedByName</DataField>
+        </Field>
+        <Field Name="RegFee_Balance">
+          <DataField>RegFee_Balance</DataField>
+        </Field>
+        <Field Name="RegFee_BalanceFormat">
+          <DataField>RegFee_BalanceFormat</DataField>
+        </Field>
+        <Field Name="Deposits_Balance">
+          <DataField>Deposits_Balance</DataField>
+        </Field>
+        <Field Name="Deposits_BalanceFormat">
+          <DataField>Deposits_BalanceFormat</DataField>
+        </Field>
+        <Field Name="Share_Balance">
+          <DataField>Share_Balance</DataField>
+        </Field>
+        <Field Name="Share_BalanceFormat">
+          <DataField>Share_BalanceFormat</DataField>
+        </Field>
+        <Field Name="Benevolent_Balance">
+          <DataField>Benevolent_Balance</DataField>
+        </Field>
+        <Field Name="Benevolent_BalanceFormat">
+          <DataField>Benevolent_BalanceFormat</DataField>
+        </Field>
+        <Field Name="Name_MemberEmployer">
+          <DataField>Name_MemberEmployer</DataField>
+        </Field>
+        <Field Name="Member_FOSA_AccNo">
+          <DataField>Member_FOSA_AccNo</DataField>
+        </Field>
+        <Field Name="RecruiterFosa_AccNo">
+          <DataField>RecruiterFosa_AccNo</DataField>
+        </Field>
+        <Field Name="Recruiter_Employer_No">
+          <DataField>Recruiter_Employer_No</DataField>
+        </Field>
+        <Field Name="Recruiter_Employer_Name">
+          <DataField>Recruiter_Employer_Name</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>

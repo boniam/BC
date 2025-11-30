@@ -1,0 +1,182 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="Company_Name">
+          <DataField>Company_Name</DataField>
+        </Field>
+        <Field Name="CS_Number">
+          <DataField>CS_Number</DataField>
+        </Field>
+        <Field Name="No">
+          <DataField>No</DataField>
+        </Field>
+        <Field Name="Member_Category">
+          <DataField>Member_Category</DataField>
+        </Field>
+        <Field Name="Name">
+          <DataField>Name</DataField>
+        </Field>
+        <Field Name="Start_Date">
+          <DataField>Start_Date</DataField>
+        </Field>
+        <Field Name="End_Date">
+          <DataField>End_Date</DataField>
+        </Field>
+        <Field Name="Financial_Year">
+          <DataField>Financial_Year</DataField>
+        </Field>
+        <Field Name="loans_Requested_Amount">
+          <DataField>loans_Requested_Amount</DataField>
+        </Field>
+        <Field Name="loans_Requested_AmountFormat">
+          <DataField>loans_Requested_AmountFormat</DataField>
+        </Field>
+        <Field Name="loans_Approved_Amount">
+          <DataField>loans_Approved_Amount</DataField>
+        </Field>
+        <Field Name="loans_Approved_AmountFormat">
+          <DataField>loans_Approved_AmountFormat</DataField>
+        </Field>
+        <Field Name="loans_Disbursement_Date">
+          <DataField>loans_Disbursement_Date</DataField>
+        </Field>
+        <Field Name="loans_Installments_Loans">
+          <DataField>loans_Installments_Loans</DataField>
+        </Field>
+        <Field Name="loans_Loan_Product_Type_Name">
+          <DataField>loans_Loan_Product_Type_Name</DataField>
+        </Field>
+        <Field Name="loans_Repayment_Start_Date_Loans">
+          <DataField>loans_Repayment_Start_Date_Loans</DataField>
+        </Field>
+        <Field Name="loans_Remarks_Loans">
+          <DataField>loans_Remarks_Loans</DataField>
+        </Field>
+        <Field Name="loans_Member_Deposits">
+          <DataField>loans_Member_Deposits</DataField>
+        </Field>
+        <Field Name="loans_Member_DepositsFormat">
+          <DataField>loans_Member_DepositsFormat</DataField>
+        </Field>
+        <Field Name="loans_Guarantortype">
+          <DataField>loans_Guarantortype</DataField>
+        </Field>
+        <Field Name="C1">
+          <DataField>C1</DataField>
+        </Field>
+        <Field Name="loans2_Requested_Amount">
+          <DataField>loans2_Requested_Amount</DataField>
+        </Field>
+        <Field Name="loans2_Requested_AmountFormat">
+          <DataField>loans2_Requested_AmountFormat</DataField>
+        </Field>
+        <Field Name="loans2_Approved_Amount">
+          <DataField>loans2_Approved_Amount</DataField>
+        </Field>
+        <Field Name="loans2_Approved_AmountFormat">
+          <DataField>loans2_Approved_AmountFormat</DataField>
+        </Field>
+        <Field Name="loans2_DisbursementDate">
+          <DataField>loans2_DisbursementDate</DataField>
+        </Field>
+        <Field Name="loans2_Installments_Loans">
+          <DataField>loans2_Installments_Loans</DataField>
+        </Field>
+        <Field Name="loans2_Loan_Product_Type_Name">
+          <DataField>loans2_Loan_Product_Type_Name</DataField>
+        </Field>
+        <Field Name="loans2_Repayment_Start_Date_Loans">
+          <DataField>loans2_Repayment_Start_Date_Loans</DataField>
+        </Field>
+        <Field Name="loans2_Catgeory_SASRA">
+          <DataField>loans2_Catgeory_SASRA</DataField>
+        </Field>
+        <Field Name="loans2_outstanding_balance">
+          <DataField>loans2_outstanding_balance</DataField>
+        </Field>
+        <Field Name="loans2_outstanding_balanceFormat">
+          <DataField>loans2_outstanding_balanceFormat</DataField>
+        </Field>
+        <Field Name="loans2_Member_Deposits">
+          <DataField>loans2_Member_Deposits</DataField>
+        </Field>
+        <Field Name="loans2_Member_DepositsFormat">
+          <DataField>loans2_Member_DepositsFormat</DataField>
+        </Field>
+        <Field Name="loans2_Guarantortype">
+          <DataField>loans2_Guarantortype</DataField>
+        </Field>
+        <Field Name="C2">
+          <DataField>C2</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>

@@ -1,0 +1,335 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="USERID">
+          <DataField>USERID</DataField>
+        </Field>
+        <Field Name="PayrollStaffNo_Members">
+          <DataField>PayrollStaffNo_Members</DataField>
+        </Field>
+        <Field Name="No_Members">
+          <DataField>No_Members</DataField>
+        </Field>
+        <Field Name="Name_Members">
+          <DataField>Name_Members</DataField>
+        </Field>
+        <Field Name="EmployerCode_Members">
+          <DataField>EmployerCode_Members</DataField>
+        </Field>
+        <Field Name="PageNo_Members">
+          <DataField>PageNo_Members</DataField>
+        </Field>
+        <Field Name="Shares_Retained">
+          <DataField>Shares_Retained</DataField>
+        </Field>
+        <Field Name="ShareCapBF">
+          <DataField>ShareCapBF</DataField>
+        </Field>
+        <Field Name="IDNo_Members">
+          <DataField>IDNo_Members</DataField>
+        </Field>
+        <Field Name="Office_Branch">
+          <DataField>Office_Branch</DataField>
+        </Field>
+        <Field Name="Department">
+          <DataField>Department</DataField>
+        </Field>
+        <Field Name="GlobalDimension2Code_Members">
+          <DataField>GlobalDimension2Code_Members</DataField>
+        </Field>
+        <Field Name="Company_Name">
+          <DataField>Company_Name</DataField>
+        </Field>
+        <Field Name="Company_Address">
+          <DataField>Company_Address</DataField>
+        </Field>
+        <Field Name="Company_Address2">
+          <DataField>Company_Address2</DataField>
+        </Field>
+        <Field Name="Company_City">
+          <DataField>Company_City</DataField>
+        </Field>
+        <Field Name="Company_Postcode">
+          <DataField>Company_Postcode</DataField>
+        </Field>
+        <Field Name="Company_Website">
+          <DataField>Company_Website</DataField>
+        </Field>
+        <Field Name="Company_Email">
+          <DataField>Company_Email</DataField>
+        </Field>
+        <Field Name="Company_Phone">
+          <DataField>Company_Phone</DataField>
+        </Field>
+        <Field Name="Email">
+          <DataField>Email</DataField>
+        </Field>
+        <Field Name="Company_Picture">
+          <DataField>Company_Picture</DataField>
+        </Field>
+        <Field Name="balance">
+          <DataField>balance</DataField>
+        </Field>
+        <Field Name="balanceFormat">
+          <DataField>balanceFormat</DataField>
+        </Field>
+        <Field Name="Rep">
+          <DataField>Rep</DataField>
+        </Field>
+        <Field Name="RepFormat">
+          <DataField>RepFormat</DataField>
+        </Field>
+        <Field Name="loantype">
+          <DataField>loantype</DataField>
+        </Field>
+        <Field Name="ApprovedAmpount">
+          <DataField>ApprovedAmpount</DataField>
+        </Field>
+        <Field Name="ApprovedAmpountFormat">
+          <DataField>ApprovedAmpountFormat</DataField>
+        </Field>
+        <Field Name="N">
+          <DataField>N</DataField>
+        </Field>
+        <Field Name="No">
+          <DataField>No</DataField>
+        </Field>
+        <Field Name="ObjEmpName">
+          <DataField>ObjEmpName</DataField>
+        </Field>
+        <Field Name="PrincipleBF">
+          <DataField>PrincipleBF</DataField>
+        </Field>
+        <Field Name="PrincipleBFFormat">
+          <DataField>PrincipleBFFormat</DataField>
+        </Field>
+        <Field Name="LoanNumber">
+          <DataField>LoanNumber</DataField>
+        </Field>
+        <Field Name="ProductType">
+          <DataField>ProductType</DataField>
+        </Field>
+        <Field Name="RequestedAmount">
+          <DataField>RequestedAmount</DataField>
+        </Field>
+        <Field Name="RequestedAmountFormat">
+          <DataField>RequestedAmountFormat</DataField>
+        </Field>
+        <Field Name="Interest">
+          <DataField>Interest</DataField>
+        </Field>
+        <Field Name="InterestFormat">
+          <DataField>InterestFormat</DataField>
+        </Field>
+        <Field Name="Installments">
+          <DataField>Installments</DataField>
+        </Field>
+        <Field Name="Name">
+          <DataField>Name</DataField>
+        </Field>
+        <Field Name="Repayment">
+          <DataField>Repayment</DataField>
+        </Field>
+        <Field Name="RepaymentFormat">
+          <DataField>RepaymentFormat</DataField>
+        </Field>
+        <Field Name="ThisCaptionLbl">
+          <DataField>ThisCaptionLbl</DataField>
+        </Field>
+        <Field Name="MemberCaptionLbl">
+          <DataField>MemberCaptionLbl</DataField>
+        </Field>
+        <Field Name="HAS">
+          <DataField>HAS</DataField>
+        </Field>
+        <Field Name="PleaseCaptionLbl">
+          <DataField>PleaseCaptionLbl</DataField>
+        </Field>
+        <Field Name="PayrollCaptionLbl">
+          <DataField>PayrollCaptionLbl</DataField>
+        </Field>
+        <Field Name="ThankCaptionLbl">
+          <DataField>ThankCaptionLbl</DataField>
+        </Field>
+        <Field Name="YoursCaptionLbl">
+          <DataField>YoursCaptionLbl</DataField>
+        </Field>
+        <Field Name="Last_Principal_Pay_Date">
+          <DataField>Last_Principal_Pay_Date</DataField>
+        </Field>
+        <Field Name="PostingDate_loan">
+          <DataField>PostingDate_loan</DataField>
+        </Field>
+        <Field Name="DocumentNo_loan">
+          <DataField>DocumentNo_loan</DataField>
+        </Field>
+        <Field Name="Description_loan">
+          <DataField>Description_loan</DataField>
+        </Field>
+        <Field Name="DebitAmount_Loan">
+          <DataField>DebitAmount_Loan</DataField>
+        </Field>
+        <Field Name="DebitAmount_LoanFormat">
+          <DataField>DebitAmount_LoanFormat</DataField>
+        </Field>
+        <Field Name="CreditAmount_Loan">
+          <DataField>CreditAmount_Loan</DataField>
+        </Field>
+        <Field Name="CreditAmount_LoanFormat">
+          <DataField>CreditAmount_LoanFormat</DataField>
+        </Field>
+        <Field Name="Amount_Loan">
+          <DataField>Amount_Loan</DataField>
+        </Field>
+        <Field Name="Amount_LoanFormat">
+          <DataField>Amount_LoanFormat</DataField>
+        </Field>
+        <Field Name="openBalance_loan">
+          <DataField>openBalance_loan</DataField>
+        </Field>
+        <Field Name="openBalance_loanFormat">
+          <DataField>openBalance_loanFormat</DataField>
+        </Field>
+        <Field Name="CLosingBalance_loan">
+          <DataField>CLosingBalance_loan</DataField>
+        </Field>
+        <Field Name="CLosingBalance_loanFormat">
+          <DataField>CLosingBalance_loanFormat</DataField>
+        </Field>
+        <Field Name="TransactionType_loan">
+          <DataField>TransactionType_loan</DataField>
+        </Field>
+        <Field Name="LoanNo">
+          <DataField>LoanNo</DataField>
+        </Field>
+        <Field Name="PrincipleBF_loans">
+          <DataField>PrincipleBF_loans</DataField>
+        </Field>
+        <Field Name="PrincipleBF_loansFormat">
+          <DataField>PrincipleBF_loansFormat</DataField>
+        </Field>
+        <Field Name="DocNO">
+          <DataField>DocNO</DataField>
+        </Field>
+        <Field Name="Descrip">
+          <DataField>Descrip</DataField>
+        </Field>
+        <Field Name="Date">
+          <DataField>Date</DataField>
+        </Field>
+        <Field Name="BAL">
+          <DataField>BAL</DataField>
+        </Field>
+        <Field Name="BALFormat">
+          <DataField>BALFormat</DataField>
+        </Field>
+        <Field Name="PrincipleBnew">
+          <DataField>PrincipleBnew</DataField>
+        </Field>
+        <Field Name="PrincipleBnewFormat">
+          <DataField>PrincipleBnewFormat</DataField>
+        </Field>
+        <Field Name="LoanNumbernew">
+          <DataField>LoanNumbernew</DataField>
+        </Field>
+        <Field Name="ProductTypenew">
+          <DataField>ProductTypenew</DataField>
+        </Field>
+        <Field Name="RequestedAmountnew">
+          <DataField>RequestedAmountnew</DataField>
+        </Field>
+        <Field Name="RequestedAmountnewFormat">
+          <DataField>RequestedAmountnewFormat</DataField>
+        </Field>
+        <Field Name="Interestnew">
+          <DataField>Interestnew</DataField>
+        </Field>
+        <Field Name="InterestnewFormat">
+          <DataField>InterestnewFormat</DataField>
+        </Field>
+        <Field Name="OutstandingBalance_Loannew">
+          <DataField>OutstandingBalance_Loannew</DataField>
+        </Field>
+        <Field Name="OutstandingBalance_LoannewFormat">
+          <DataField>OutstandingBalance_LoannewFormat</DataField>
+        </Field>
+        <Field Name="Namenew">
+          <DataField>Namenew</DataField>
+        </Field>
+        <Field Name="Repaymentnew">
+          <DataField>Repaymentnew</DataField>
+        </Field>
+        <Field Name="RepaymentnewFormat">
+          <DataField>RepaymentnewFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>

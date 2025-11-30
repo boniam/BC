@@ -1,0 +1,105 @@
+#pragma warning disable AA0005, AA0008, AA0018, AA0021, AA0072, AA0137, AA0201, AA0204, AA0206, AA0218, AA0228, AL0254, AL0424, AS0011, AW0006 // ForNAV settings
+Page 51532688 "Member Authorisation Card"
+{
+    AutoSplitKey = true;
+    DelayedInsert = true;
+    DeleteAllowed = false;
+    InsertAllowed = false;
+    ModifyAllowed = false;
+    PageType = Card;
+    SourceTable = "Member Authorizations";
+
+    layout
+    {
+        area(content)
+        {
+            group(General)
+            {
+                field(Names; Rec.Names)
+                {
+                    ApplicationArea = All;
+                }
+                field("ID Number"; Rec."ID Number")
+                {
+                    ApplicationArea = All;
+                }
+                field("Date Of Birth"; Rec."Date Of Birth")
+                {
+                    ApplicationArea = All;
+                }
+            }
+            group(Instructions)
+            {
+                field("Make Withdrawals"; Rec."Make Withdrawals")
+                {
+                    ApplicationArea = All;
+                }
+                field("Apply Loans"; Rec."Apply Loans")
+                {
+                    ApplicationArea = All;
+                }
+            }
+            group(Pictures)
+            {
+                field(Picture; Rec.Picture)
+                {
+                    ApplicationArea = All;
+                }
+            }
+            group(Signatures)
+            {
+                field(Signature; Rec.Signature)
+                {
+                    ApplicationArea = All;
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control12; Notes)
+            {
+            }
+            systempart(Control13; MyNotes)
+            {
+            }
+            systempart(Control14; Links)
+            {
+            }
+        }
+    }
+
+    actions
+    {
+    }
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        UpdateControl;
+    end;
+
+    trigger OnOpenPage()
+    begin
+        UpdateControl;
+    end;
+
+
+    procedure UpdateControl()
+    var
+        MemberAppl: Record "Member Application";
+    begin
+        if MemberAppl.Get(Rec."Account No") then begin
+            case MemberAppl.Status of
+                MemberAppl.Status::Pending, MemberAppl.Status::Approved, MemberAppl.Status::Rejected, MemberAppl.Status::Created:
+                    begin
+                        CurrPage.Editable := false;
+                    end;
+
+                MemberAppl.Status::Open:
+                    begin
+                        CurrPage.Editable := true;
+                    end;
+            end;
+        end;
+    end;
+}
+

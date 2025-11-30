@@ -1,0 +1,245 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="USERID">
+          <DataField>USERID</DataField>
+        </Field>
+        <Field Name="CompanyInformation_Name">
+          <DataField>CompanyInformation_Name</DataField>
+        </Field>
+        <Field Name="CompanyInformation_Picture">
+          <DataField>CompanyInformation_Picture</DataField>
+        </Field>
+        <Field Name="CompanyAddress">
+          <DataField>CompanyAddress</DataField>
+        </Field>
+        <Field Name="CompanyTelephone">
+          <DataField>CompanyTelephone</DataField>
+        </Field>
+        <Field Name="CommunicationOnline">
+          <DataField>CommunicationOnline</DataField>
+        </Field>
+        <Field Name="MobilePhoneNo_Members">
+          <DataField>MobilePhoneNo_Members</DataField>
+        </Field>
+        <Field Name="PayrollStaffNo_Members">
+          <DataField>PayrollStaffNo_Members</DataField>
+        </Field>
+        <Field Name="IDNo_Members">
+          <DataField>IDNo_Members</DataField>
+        </Field>
+        <Field Name="No_Members">
+          <DataField>No_Members</DataField>
+        </Field>
+        <Field Name="MSection">
+          <DataField>MSection</DataField>
+        </Field>
+        <Field Name="Name_Members">
+          <DataField>Name_Members</DataField>
+        </Field>
+        <Field Name="ProductID_ProductFactory">
+          <DataField>ProductID_ProductFactory</DataField>
+        </Field>
+        <Field Name="ProductDescription_ProductFactory">
+          <DataField>ProductDescription_ProductFactory</DataField>
+        </Field>
+        <Field Name="No_SavingsAccounts">
+          <DataField>No_SavingsAccounts</DataField>
+        </Field>
+        <Field Name="ProductID">
+          <DataField>ProductID</DataField>
+        </Field>
+        <Field Name="CustomerNo_SavingsLedgerEntry">
+          <DataField>CustomerNo_SavingsLedgerEntry</DataField>
+        </Field>
+        <Field Name="ProductDescription">
+          <DataField>ProductDescription</DataField>
+        </Field>
+        <Field Name="PostingDate_SavingsLedgerEntry">
+          <DataField>PostingDate_SavingsLedgerEntry</DataField>
+        </Field>
+        <Field Name="DocumentNo_SavingsLedgerEntry">
+          <DataField>DocumentNo_SavingsLedgerEntry</DataField>
+        </Field>
+        <Field Name="Description_SavingsLedgerEntry">
+          <DataField>Description_SavingsLedgerEntry</DataField>
+        </Field>
+        <Field Name="AmountLCY_SavingsLedgerEntry">
+          <DataField>AmountLCY_SavingsLedgerEntry</DataField>
+        </Field>
+        <Field Name="AmountLCY_SavingsLedgerEntryFormat">
+          <DataField>AmountLCY_SavingsLedgerEntryFormat</DataField>
+        </Field>
+        <Field Name="DebitAmountLCY_SavingsLedgerEntry">
+          <DataField>DebitAmountLCY_SavingsLedgerEntry</DataField>
+        </Field>
+        <Field Name="DebitAmountLCY_SavingsLedgerEntryFormat">
+          <DataField>DebitAmountLCY_SavingsLedgerEntryFormat</DataField>
+        </Field>
+        <Field Name="CreditAmountLCY_SavingsLedgerEntry">
+          <DataField>CreditAmountLCY_SavingsLedgerEntry</DataField>
+        </Field>
+        <Field Name="CreditAmountLCY_SavingsLedgerEntryFormat">
+          <DataField>CreditAmountLCY_SavingsLedgerEntryFormat</DataField>
+        </Field>
+        <Field Name="RunBal">
+          <DataField>RunBal</DataField>
+        </Field>
+        <Field Name="RunBalFormat">
+          <DataField>RunBalFormat</DataField>
+        </Field>
+        <Field Name="BalanceBF">
+          <DataField>BalanceBF</DataField>
+        </Field>
+        <Field Name="BalanceBFFormat">
+          <DataField>BalanceBFFormat</DataField>
+        </Field>
+        <Field Name="ProductID_LoanProduct">
+          <DataField>ProductID_LoanProduct</DataField>
+        </Field>
+        <Field Name="ProductDescription_LoanProduct">
+          <DataField>ProductDescription_LoanProduct</DataField>
+        </Field>
+        <Field Name="LoanProductType_Loans">
+          <DataField>LoanProductType_Loans</DataField>
+        </Field>
+        <Field Name="ApprovedAmount_Loans">
+          <DataField>ApprovedAmount_Loans</DataField>
+        </Field>
+        <Field Name="ApprovedAmount_LoansFormat">
+          <DataField>ApprovedAmount_LoansFormat</DataField>
+        </Field>
+        <Field Name="DisbursementDate_Loans">
+          <DataField>DisbursementDate_Loans</DataField>
+        </Field>
+        <Field Name="LoanProductTypeName_Loans">
+          <DataField>LoanProductTypeName_Loans</DataField>
+        </Field>
+        <Field Name="LoanNo_Loans">
+          <DataField>LoanNo_Loans</DataField>
+        </Field>
+        <Field Name="Installments_Loans">
+          <DataField>Installments_Loans</DataField>
+        </Field>
+        <Field Name="Installments_LoansFormat">
+          <DataField>Installments_LoansFormat</DataField>
+        </Field>
+        <Field Name="CustomerNo_CreditLedgerEntry">
+          <DataField>CustomerNo_CreditLedgerEntry</DataField>
+        </Field>
+        <Field Name="PostingDate_CreditLedgerEntry">
+          <DataField>PostingDate_CreditLedgerEntry</DataField>
+        </Field>
+        <Field Name="DocumentNo_CreditLedgerEntry">
+          <DataField>DocumentNo_CreditLedgerEntry</DataField>
+        </Field>
+        <Field Name="Description_CreditLedgerEntry">
+          <DataField>Description_CreditLedgerEntry</DataField>
+        </Field>
+        <Field Name="DebitAmountLCY_CreditLedgerEntry">
+          <DataField>DebitAmountLCY_CreditLedgerEntry</DataField>
+        </Field>
+        <Field Name="DebitAmountLCY_CreditLedgerEntryFormat">
+          <DataField>DebitAmountLCY_CreditLedgerEntryFormat</DataField>
+        </Field>
+        <Field Name="CreditAmountLCY_CreditLedgerEntry">
+          <DataField>CreditAmountLCY_CreditLedgerEntry</DataField>
+        </Field>
+        <Field Name="CreditAmountLCY_CreditLedgerEntryFormat">
+          <DataField>CreditAmountLCY_CreditLedgerEntryFormat</DataField>
+        </Field>
+        <Field Name="AmountLCY_CreditLedgerEntry">
+          <DataField>AmountLCY_CreditLedgerEntry</DataField>
+        </Field>
+        <Field Name="AmountLCY_CreditLedgerEntryFormat">
+          <DataField>AmountLCY_CreditLedgerEntryFormat</DataField>
+        </Field>
+        <Field Name="LoanNo_CreditLedgerEntry">
+          <DataField>LoanNo_CreditLedgerEntry</DataField>
+        </Field>
+        <Field Name="TransactionType_CreditLedgerEntry">
+          <DataField>TransactionType_CreditLedgerEntry</DataField>
+        </Field>
+        <Field Name="LoansRunBal">
+          <DataField>LoansRunBal</DataField>
+        </Field>
+        <Field Name="LoansRunBalFormat">
+          <DataField>LoansRunBalFormat</DataField>
+        </Field>
+        <Field Name="LoansBalanceBF">
+          <DataField>LoansBalanceBF</DataField>
+        </Field>
+        <Field Name="LoansBalanceBFFormat">
+          <DataField>LoansBalanceBFFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>

@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="Name">
+          <DataField>Name</DataField>
+        </Field>
+        <Field Name="DateofBirth_members">
+          <DataField>DateofBirth_members</DataField>
+        </Field>
+        <Field Name="EmployerCode_members">
+          <DataField>EmployerCode_members</DataField>
+        </Field>
+        <Field Name="EmployerName_members">
+          <DataField>EmployerName_members</DataField>
+        </Field>
+        <Field Name="Gender_members">
+          <DataField>Gender_members</DataField>
+        </Field>
+        <Field Name="MobilePhoneNo_members">
+          <DataField>MobilePhoneNo_members</DataField>
+        </Field>
+        <Field Name="IDNo_members">
+          <DataField>IDNo_members</DataField>
+        </Field>
+        <Field Name="Status">
+          <DataField>Status</DataField>
+        </Field>
+        <Field Name="No">
+          <DataField>No</DataField>
+        </Field>
+        <Field Name="NoOfLoans">
+          <DataField>NoOfLoans</DataField>
+        </Field>
+        <Field Name="SumOfTotalLoans">
+          <DataField>SumOfTotalLoans</DataField>
+        </Field>
+        <Field Name="SumOfTotalLoansFormat">
+          <DataField>SumOfTotalLoansFormat</DataField>
+        </Field>
+        <Field Name="savbalance">
+          <DataField>savbalance</DataField>
+        </Field>
+        <Field Name="savbalanceFormat">
+          <DataField>savbalanceFormat</DataField>
+        </Field>
+        <Field Name="Age">
+          <DataField>Age</DataField>
+        </Field>
+        <Field Name="Totalgrosssalary">
+          <DataField>Totalgrosssalary</DataField>
+        </Field>
+        <Field Name="TotalgrosssalaryFormat">
+          <DataField>TotalgrosssalaryFormat</DataField>
+        </Field>
+        <Field Name="Incomefractioned">
+          <DataField>Incomefractioned</DataField>
+        </Field>
+        <Field Name="IncomefractionedFormat">
+          <DataField>IncomefractionedFormat</DataField>
+        </Field>
+        <Field Name="Company_E_mail">
+          <DataField>Company_E_mail</DataField>
+        </Field>
+        <Field Name="CompanyName">
+          <DataField>CompanyName</DataField>
+        </Field>
+        <Field Name="CompanyPic">
+          <DataField>CompanyPic</DataField>
+        </Field>
+        <Field Name="CompanyAddress">
+          <DataField>CompanyAddress</DataField>
+        </Field>
+        <Field Name="CompanyAddress2">
+          <DataField>CompanyAddress2</DataField>
+        </Field>
+        <Field Name="CompanyCity">
+          <DataField>CompanyCity</DataField>
+        </Field>
+        <Field Name="Product_Description_Savings">
+          <DataField>Product_Description_Savings</DataField>
+        </Field>
+        <Field Name="Balance">
+          <DataField>Balance</DataField>
+        </Field>
+        <Field Name="BalanceFormat">
+          <DataField>BalanceFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>
